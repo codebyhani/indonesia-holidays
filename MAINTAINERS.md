@@ -4,7 +4,7 @@ Code by Hani maintains this package. The public API is stable for 0.1.x: adding 
 
 ## Versioning
 
-npm and PyPI versions are independent. Bump only the package that changed. A shared dataset change usually means bumping each package to its own next version, then one shared release.
+npm and PyPI versions are independent. Bump only the package that changed. A shared dataset change usually means bumping each package to its own next version. If the two new versions differ, publish separate `npm-v…` and `python-v…` releases. Use one shared `vX.Y.Z` release only when both packages go out on the same version.
 
 ### Release tags
 
@@ -43,6 +43,26 @@ Do not commit long-lived PyPI tokens. Trusted publishing is configured for proje
 1. Bump every package that should ship (`package.json`, `python/pyproject.toml`, and later language files).
 2. Run the checks for each bumped package.
 3. Create one published GitHub release with a shared tag (`v0.2.0` or `release-2026-11-09`). Both publish workflows run; each registry uses its own version file and skips versions that already exist.
+
+## Yearly data update
+
+Each year's holidays come from a new SKB 3 Menteri. The 2026 decree was signed on 19 September 2025 and the 2027 decree on 15 September 2026, so expect the next one around September.
+
+The `Holiday data check` workflow (`.github/workflows/holiday-data-check.yml`) keeps this from being missed:
+
+| When (UTC) | Checks | Opens |
+| --- | --- | --- |
+| 1st and 15th, September to December | `data/<next year>.json` is missing | `data(year): add <next year> holidays`, with a checklist |
+| 2 January | `data/<this year>.json` exists | `data(year): check <this year> for amendments` |
+
+It only opens an issue when no open issue has the same title, and it never edits data. Leave an issue open while the decree is not out yet. You can run it by hand from the Actions tab (`Run workflow`), choosing the check and, optionally, a year.
+
+When the decree is out:
+
+1. Follow "Add a year" in `CONTRIBUTING.md` to add `data/YYYY.json`, the import, and the expected tests in both languages.
+2. Update the README: the data table, the source paragraph, the `listSupportedYears()` example, and the coverage lines under "Limitations". Update `python/README.md` the same way.
+3. Bump both packages a minor version (a new year is a minor change). If both land on the same version (for example `0.2.0`), publish one shared `vX.Y.Z` release, as in "Before a shared release". If they differ, publish separate `npm-v…` and `python-v…` releases, as in "Before an npm-only release" and "Before a PyPI-only release". Reference the issue in the PR so it closes on merge.
+4. Update the Notion project page: covered years, versions, and a dated internal note.
 
 ## When a decree changes
 
