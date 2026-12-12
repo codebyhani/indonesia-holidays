@@ -61,150 +61,175 @@
     {
       "date": "2026-01-01",
       "name": "Tahun Baru 2026 Masehi",
+      "nameEn": "New Year 2026",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-01-16",
       "name": "Isra Mikraj Nabi Muhammad S.A.W.",
+      "nameEn": "The Prophet Muhammad's Night Journey",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-02-16",
       "name": "Tahun Baru Imlek 2577 Kongzili",
+      "nameEn": "Chinese New Year 2577 Kongzili",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-02-17",
       "name": "Tahun Baru Imlek 2577 Kongzili",
+      "nameEn": "Chinese New Year 2577 Kongzili",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-03-18",
       "name": "Hari Suci Nyepi (Tahun Baru Saka 1948)",
+      "nameEn": "Nyepi Holy Day (Saka New Year 1948)",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-03-19",
       "name": "Hari Suci Nyepi (Tahun Baru Saka 1948)",
+      "nameEn": "Nyepi Holy Day (Saka New Year 1948)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-03-20",
       "name": "Idul Fitri 1447 Hijriah",
+      "nameEn": "Eid al-Fitr 1447 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-03-21",
       "name": "Idul Fitri 1447 Hijriah",
+      "nameEn": "Eid al-Fitr 1447 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-03-22",
       "name": "Idul Fitri 1447 Hijriah",
+      "nameEn": "Eid al-Fitr 1447 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-03-23",
       "name": "Idul Fitri 1447 Hijriah",
+      "nameEn": "Eid al-Fitr 1447 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-03-24",
       "name": "Idul Fitri 1447 Hijriah",
+      "nameEn": "Eid al-Fitr 1447 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-04-03",
       "name": "Wafat Yesus Kristus",
+      "nameEn": "Death of Jesus Christ (Good Friday)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-04-05",
       "name": "Kebangkitan Yesus Kristus (Paskah)",
+      "nameEn": "Resurrection of Jesus Christ (Easter)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-05-01",
       "name": "Hari Buruh Internasional",
+      "nameEn": "International Labor Day",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-05-14",
       "name": "Kenaikan Yesus Kristus",
+      "nameEn": "Ascension of Jesus Christ",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-05-15",
       "name": "Kenaikan Yesus Kristus",
+      "nameEn": "Ascension of Jesus Christ",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-05-27",
       "name": "Idul Adha 1447 Hijriah",
+      "nameEn": "Eid al-Adha 1447 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-05-28",
       "name": "Idul Adha 1447 Hijriah",
+      "nameEn": "Eid al-Adha 1447 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-05-31",
       "name": "Hari Raya Waisak 2570 BE",
+      "nameEn": "Vesak Day 2570 BE",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-06-01",
       "name": "Hari Lahir Pancasila",
+      "nameEn": "Pancasila Day",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-06-16",
       "name": "1 Muharam Tahun Baru Islam 1448 Hijriah",
+      "nameEn": "1 Muharram, Islamic New Year 1448 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-08-17",
       "name": "Proklamasi Kemerdekaan",
+      "nameEn": "Independence Proclamation",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-08-25",
       "name": "Maulid Nabi Muhammad S.A.W.",
+      "nameEn": "Birthday of the Prophet Muhammad",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-12-24",
       "name": "Kelahiran Yesus Kristus",
+      "nameEn": "Birth of Jesus Christ (Christmas)",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2026"
     },
     {
       "date": "2026-12-25",
       "name": "Kelahiran Yesus Kristus",
+      "nameEn": "Birth of Jesus Christ (Christmas)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2026"
     }

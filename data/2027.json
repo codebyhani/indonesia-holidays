@@ -65,156 +65,182 @@
     {
       "date": "2027-01-01",
       "name": "Tahun Baru 2027 Masehi",
+      "nameEn": "New Year 2027",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-01-05",
       "name": "Isra Mikraj Nabi Muhammad S.A.W. 1448 Hijriah",
+      "nameEn": "The Prophet Muhammad's Night Journey 1448 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-02-05",
       "name": "Tahun Baru Imlek 2578 Kongzili",
+      "nameEn": "Chinese New Year 2578 Kongzili",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-02-06",
       "name": "Tahun Baru Imlek 2578 Kongzili",
+      "nameEn": "Chinese New Year 2578 Kongzili",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-08",
       "name": "Hari Suci Nyepi (Tahun Baru Saka 1949)",
+      "nameEn": "Nyepi Holy Day (Saka New Year 1949)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-09",
       "name": "Idul Fitri 1448 Hijriah",
+      "nameEn": "Eid al-Fitr 1448 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-10",
       "name": "Idul Fitri 1448 Hijriah",
+      "nameEn": "Eid al-Fitr 1448 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-11",
       "name": "Idul Fitri 1448 Hijriah",
+      "nameEn": "Eid al-Fitr 1448 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-12",
       "name": "Idul Fitri 1448 Hijriah",
+      "nameEn": "Eid al-Fitr 1448 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-15",
       "name": "Idul Fitri 1448 Hijriah",
+      "nameEn": "Eid al-Fitr 1448 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-25",
       "name": "Wafat Yesus Kristus",
+      "nameEn": "Death of Jesus Christ (Good Friday)",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-26",
       "name": "Wafat Yesus Kristus",
+      "nameEn": "Death of Jesus Christ (Good Friday)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-03-28",
       "name": "Kebangkitan Yesus Kristus (Paskah)",
+      "nameEn": "Resurrection of Jesus Christ (Easter)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-05-01",
       "name": "Hari Buruh Internasional",
+      "nameEn": "International Labor Day",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-05-06",
       "name": "Kenaikan Yesus Kristus",
+      "nameEn": "Ascension of Jesus Christ",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-05-17",
       "name": "Idul Adha 1448 Hijriah",
+      "nameEn": "Eid al-Adha 1448 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-05-18",
       "name": "Idul Adha 1448 Hijriah",
+      "nameEn": "Eid al-Adha 1448 AH",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-05-19",
       "name": "Hari Raya Waisak 2571 BE",
+      "nameEn": "Vesak Day 2571 BE",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-05-20",
       "name": "Hari Raya Waisak 2571 BE",
+      "nameEn": "Vesak Day 2571 BE",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-06-01",
       "name": "Hari Lahir Pancasila",
+      "nameEn": "Pancasila Day",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-06-06",
       "name": "1 Muharam Tahun Baru Islam 1449 Hijriah",
+      "nameEn": "1 Muharram, Islamic New Year 1449 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-08-15",
       "name": "Maulid Nabi Muhammad S.A.W.",
+      "nameEn": "Birthday of the Prophet Muhammad",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-08-17",
       "name": "Proklamasi Kemerdekaan",
+      "nameEn": "Independence Proclamation",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-12-24",
       "name": "Kelahiran Yesus Kristus",
+      "nameEn": "Birth of Jesus Christ (Christmas)",
       "type": "collective_leave",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-12-25",
       "name": "Kelahiran Yesus Kristus",
+      "nameEn": "Birth of Jesus Christ (Christmas)",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     },
     {
       "date": "2027-12-26",
       "name": "Isra Mikraj Nabi Muhammad S.A.W. 1449 Hijriah",
+      "nameEn": "The Prophet Muhammad's Night Journey 1449 AH",
       "type": "national_holiday",
       "sourceId": "skb-3-menteri-2027"
     }

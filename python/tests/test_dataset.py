@@ -133,6 +133,18 @@ def test_date_input_returns_string_records() -> None:
     assert holiday is next(item for item in listed if item.date == "2026-08-17")
 
 
+def test_every_record_has_an_english_name() -> None:
+    for year in (2026, 2027):
+        for holiday in get_holidays(year):
+            assert isinstance(holiday.name_en, str)
+            assert holiday.name_en.strip()
+            assert holiday.name_en == holiday.name_en.strip()
+    proclamation = get_holiday("2026-08-17")
+    assert proclamation is not None
+    assert proclamation.name == "Proklamasi Kemerdekaan"
+    assert proclamation.name_en == "Independence Proclamation"
+
+
 def test_unknown_keyword_is_rejected() -> None:
     with pytest.raises(TypeError):
         is_holiday("2026-01-01", collective=True)  # type: ignore[call-arg]

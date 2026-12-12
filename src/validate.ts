@@ -133,7 +133,14 @@ function validateHoliday(
 ): Holiday {
   const label = `Holiday ${index} in ${source.id}`;
   const record = expectRecord(input, label);
-  assertExactKeys(record, ["date", "name", "type", "sourceId"], label);
+  const hasNameEn = Object.prototype.hasOwnProperty.call(record, "nameEn");
+  assertExactKeys(
+    record,
+    hasNameEn
+      ? ["date", "name", "nameEn", "type", "sourceId"]
+      : ["date", "name", "type", "sourceId"],
+    label,
+  );
 
   const date = expectDateString(record.date, `${label} date`);
   const parsed = parseCivilDate(date);
@@ -144,6 +151,9 @@ function validateHoliday(
   }
 
   const name = expectNonEmptyString(record.name, `${label} name`);
+  const nameEn = hasNameEn
+    ? expectNonEmptyString(record.nameEn, `${label} nameEn`)
+    : undefined;
   const type = expectHolidayType(record.type, label);
   const sourceId = expectNonEmptyString(record.sourceId, `${label} sourceId`);
   if (sourceId !== source.id) {
@@ -152,7 +162,9 @@ function validateHoliday(
     );
   }
 
-  return { date, name, type, source };
+  return nameEn === undefined
+    ? { date, name, type, source }
+    : { date, name, nameEn, type, source };
 }
 
 function validateNumber(input: unknown, index: number): SourceNumber {

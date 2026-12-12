@@ -53,6 +53,8 @@ export interface Holiday {
   readonly date: string;
   /** Name as printed in the decree annex, in Indonesian. */
   readonly name: string;
+  /** Plain English name. Optional; every shipped year provides one. */
+  readonly nameEn?: string;
   readonly type: HolidayType;
   readonly source: OfficialSource;
 }
