@@ -1,5 +1,9 @@
 # indonesia-holidays
 
+[![PyPI](https://img.shields.io/pypi/v/indonesia-holidays)](https://pypi.org/project/indonesia-holidays/)
+[![Python versions](https://img.shields.io/pypi/pyversions/indonesia-holidays)](https://pypi.org/project/indonesia-holidays/)
+[![CI](https://github.com/codebyhani/indonesia-holidays/actions/workflows/ci.yml/badge.svg)](https://github.com/codebyhani/indonesia-holidays/actions/workflows/ci.yml)
+
 Offline lookup of Indonesian national public holidays and collective leave, plus working-day counts, for Python 3.10 or newer.
 
 The dates come from the joint ministerial decree annexes for 2026 and 2027. This package does not call a website, ship a database, or invent the next year. A year without a transcribed decree is unsupported.
@@ -114,3 +118,7 @@ Decree URLs and transcription notes are in the repository: [indonesia-holidays](
 - A caller must not treat `UnsupportedYearError` as proof that a date is a normal working day.
 - If the Ministry of Religious Affairs revises an official crescent-sighting date after the joint decree, the dataset stays wrong until an official amendment is transcribed.
 - Working-day counts ignore custom company closures except for the `weekends` and `include_collective_leave` switches.
+
+## Contributing
+
+Issues labeled [good first issue](https://github.com/codebyhani/indonesia-holidays/labels/good%20first%20issue) are a good place to start. To report a wrong date, [open an issue](https://github.com/codebyhani/indonesia-holidays/issues/new/choose) with the decree URL. See [CONTRIBUTING.md](https://github.com/codebyhani/indonesia-holidays/blob/main/CONTRIBUTING.md) for setup, and [CHANGELOG.md](https://github.com/codebyhani/indonesia-holidays/blob/main/CHANGELOG.md) for changes by version.

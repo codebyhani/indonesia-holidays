@@ -16,8 +16,13 @@ keywords = [
   "hari-libur",
   "libur-nasional",
   "cuti-bersama",
+  "hari-kerja",
+  "skb-3-menteri",
+  "public-holidays",
+  "business-days",
   "working-days",
   "calendar",
+  "offline",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -37,6 +42,7 @@ classifiers = [
 Homepage = "https://github.com/codebyhani/indonesia-holidays#readme"
 Repository = "https://github.com/codebyhani/indonesia-holidays"
 Issues = "https://github.com/codebyhani/indonesia-holidays/issues"
+Changelog = "https://github.com/codebyhani/indonesia-holidays/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 dev = [

@@ -1,0 +1,169 @@
+name: Holiday data check
+
+# Indonesia publishes each year's holidays and cuti bersama in a joint decree
+# (SKB 3 Menteri). The 2026 and 2027 decrees were both signed in mid-September
+# of the year before. This workflow opens a reminder issue so the next year's
+# data is added soon after its decree appears. It never edits data itself.
+#
+# - 1st and 15th of September to December: if data/<next year>.json is
+#   missing, open "data(year): add <next year> holidays".
+# - 2 January: open "data(year): check <year> for amendments", because an
+#   amending decree can move dates after the year's file has shipped.
+#
+# An issue is only opened when no open issue with the same title exists.
+
+on:
+  schedule:
+    # 01:00 UTC is 08:00 in Jakarta (WIB).
+    - cron: "0 1 1,15 9-12 *"
+    - cron: "0 1 2 1 *"
+  workflow_dispatch:
+    inputs:
+      check:
+        description: "Which reminder to evaluate"
+        type: choice
+        options:
+          - next-year
+          - amendments
+        default: next-year
+      year:
+        description: "Year to check (defaults to next year, or this year for amendments)"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: holiday-data-check
+  cancel-in-progress: false
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Decide which reminder applies
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_CHECK: ${{ inputs.check }}
+          INPUT_YEAR: ${{ inputs.year }}
+        run: |
+          set -euo pipefail
+          this_year=$(date -u +%Y)
+          month=$(date -u +%-m)
+
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            check="$INPUT_CHECK"
+          elif [ "$month" = "1" ]; then
+            check="amendments"
+          else
+            check="next-year"
+          fi
+
+          if [ -n "${INPUT_YEAR:-}" ]; then
+            if ! [[ "$INPUT_YEAR" =~ ^[0-9]{4}$ ]]; then
+              echo "::error::year must be four digits, got '$INPUT_YEAR'"
+              exit 1
+            fi
+            year="$INPUT_YEAR"
+          elif [ "$check" = "amendments" ]; then
+            year="$this_year"
+          else
+            year=$((this_year + 1))
+          fi
+
+          file="data/${year}.json"
+          open_issue=false
+          if [ "$check" = "next-year" ]; then
+            title="data(year): add ${year} holidays"
+            if [ -f "$file" ]; then
+              echo "$file already exists. Nothing to do."
+            else
+              echo "$file is missing."
+              open_issue=true
+            fi
+          else
+            title="data(year): check ${year} for amendments"
+            if [ -f "$file" ]; then
+              open_issue=true
+            else
+              echo "$file does not exist, so there is nothing to amend."
+            fi
+          fi
+
+          {
+            echo "check=$check"
+            echo "year=$year"
+            echo "title=$title"
+            echo "open_issue=$open_issue"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open a reminder issue
+        if: steps.plan.outputs.open_issue == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK: ${{ steps.plan.outputs.check }}
+          YEAR: ${{ steps.plan.outputs.year }}
+          TITLE: ${{ steps.plan.outputs.title }}
+        run: |
+          set -euo pipefail
+
+          existing=$(gh issue list --state open --limit 200 --json number,title \
+            --jq "map(select(.title == env.TITLE)) | .[0].number // empty")
+          if [ -n "$existing" ]; then
+            echo "Issue #$existing is already open for '$TITLE'."
+            exit 0
+          fi
+
+          gh label create holiday-data --color 0E8A16 \
+            --description "Yearly SKB 3 Menteri dataset work" --force >/dev/null
+
+          body=$(mktemp)
+          if [ "$CHECK" = "next-year" ]; then
+            prev=$((YEAR - 1))
+            cat > "$body" <<EOF
+          The ${YEAR} joint decree on national holidays and cuti bersama (SKB 3 Menteri) is usually signed around September ${prev}. \`data/${YEAR}.json\` does not exist yet, so \`listSupportedYears()\` stops at the last shipped year and calls for ${YEAR} throw \`UnsupportedYearError\`.
+
+          If the decree is not out yet, leave this issue open. This workflow will not open a duplicate while it is open.
+
+          ### Where to look
+
+          - Search "SKB 3 Menteri libur nasional cuti bersama ${YEAR}"
+          - JDIH Kementerian Ketenagakerjaan: https://jdih.kemnaker.go.id/
+          - JDIH Kemenko Infrastruktur: https://jdih.kemenkoinfra.go.id/
+          - JDIH Kementerian PANRB: https://jdih.menpan.go.id/
+          - Sekretariat Negara news: https://www.setneg.go.id/
+
+          A news article is a lead, not a source. Transcribe from the official annex PDF or JDIH record.
+
+          ### Checklist
+
+          Follow "Add a year" in CONTRIBUTING.md and "Yearly data update" in MAINTAINERS.md.
+
+          - [ ] Decree found, annex PDF read from an official source
+          - [ ] \`data/${YEAR}.json\` added with source, numbers, issue date, signatories, URLs, \`amendments\`, and notes
+          - [ ] Imported in \`src/index.ts\`
+          - [ ] \`tests/expected.ts\`, \`python/tests/expected.py\` and \`python/tests/test_loading.py\` extended
+          - [ ] README data table, coverage text, and \`listSupportedYears()\` example updated
+          - [ ] Node and Python checks pass
+          - [ ] Versions bumped (minor for a new year) and released per MAINTAINERS.md
+          - [ ] Notion project page updated
+          EOF
+          else
+            cat > "$body" <<EOF
+          \`data/${YEAR}.json\` ships the ${YEAR} holidays from the original SKB 3 Menteri. The ministers sometimes amend a year's decree (usually to move or add cuti bersama), and the shipped data stays wrong until the amendment is transcribed.
+
+          ### Checklist
+
+          - [ ] Check the JDIH sites listed in \`data/${YEAR}.json\` and the Sekretariat Negara news for an amending decree for ${YEAR}
+          - [ ] If none, close this issue with a note saying where you looked
+          - [ ] If one exists, follow "When a decree changes" in MAINTAINERS.md: add it to \`amendments\`, update the rows and expected tests, release a patch, and update Notion
+
+          Amendments can also come later in the year. Reopen or file an issue whenever one is announced.
+          EOF
+          fi
+
+          gh issue create --title "$TITLE" --label holiday-data --body-file "$body"
