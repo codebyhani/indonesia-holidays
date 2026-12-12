@@ -61,6 +61,7 @@ Dates are `YYYY-MM-DD` strings. They are civil dates, compared with UTC calendar
 | `getHoliday(date)` | The record, or `null`. A national holiday wins if a date ever carries both types. Collective leave is returned when it is the only record. |
 | `getNextHoliday(fromDate, options?)` | The next match after `fromDate`. `inclusive: true` allows a holiday on `fromDate`. Returns `null` when no later shipped record matches, including dates before 2026 and after the last 2027 holiday. |
 | `getWorkingDays(startDate, endDate, options?)` | Inclusive count of working days. |
+| `isWorkingDay(date, options?)` | `true` when that day is a working day, the same answer as `getWorkingDays(date, date) === 1`. Accepts `weekends` and `includeCollectiveLeave`. |
 
 `getWorkingDays` skips Saturday and Sunday by default. Pass `weekends` as weekday numbers, `0` for Sunday through `6` for Saturday, to use another weekend. A day is also skipped when it is a national holiday. It is skipped for collective leave only when `includeCollectiveLeave` is `true`.
 
@@ -75,7 +76,7 @@ Every thrown error extends `HolidayError`.
 | `InvalidDateError` | The string is not a real civil date. `2026-02-29`, `2026-04-31`, `2026/01/01`, and `Date` objects are rejected. `2024-02-29` is a real date, but this package still has no 2024 dataset. |
 | `InvalidRangeError` | `startDate` is after `endDate`. |
 | `InvalidOptionError` | The year, a holiday type, a weekend day, or a boolean flag is unusable. |
-| `UnsupportedYearError` | `getHolidays`, `isHoliday`, `getHoliday`, or `getWorkingDays` touched a year that is not shipped. `error.year` and `error.supportedYears` say which. Missing data is not reported as "not a holiday." |
+| `UnsupportedYearError` | `getHolidays`, `isHoliday`, `getHoliday`, `getWorkingDays`, or `isWorkingDay` touched a year that is not shipped. `error.year` and `error.supportedYears` say which. Missing data is not reported as "not a holiday." |
 | `HolidayDataError` | A year file failed its structural checks. Published data is validated when the module loads. |
 
 `getNextHoliday` does not throw `UnsupportedYearError`. A date in 2025 can still see the 2026 New Year, and a date in 2028 returns `null`.

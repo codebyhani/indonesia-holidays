@@ -1,14 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { civilWeekday, parseCivilDate } from "../src/dates.js";
-import { UnsupportedYearError } from "../src/errors.js";
+import {
+  InvalidDateError,
+  InvalidOptionError,
+  UnsupportedYearError,
+} from "../src/errors.js";
 import {
   getHoliday,
   getHolidays,
   getNextHoliday,
   getWorkingDays,
   isHoliday,
+  isWorkingDay,
   listSupportedYears,
 } from "../src/index.js";
+import type { IsWorkingDayOptions } from "../src/types.js";
 import { WEEKDAY_NAMES, EXPECTED_2026, EXPECTED_2027, type ExpectedHoliday } from "./expected.js";
 
 describe("official datasets", () => {
@@ -83,6 +89,45 @@ describe("official datasets", () => {
     expect(getHolidays(2026, { types: ["national_holiday"] })).toHaveLength(17);
     expect(getHolidays(2027, { types: ["collective_leave"] })).toHaveLength(8);
     expect(getHolidays(2026, { types: [] })).toEqual([]);
+  });
+
+  it("tells a working day from a holiday, collective leave, and a weekend", () => {
+    expect(isWorkingDay("2026-01-01")).toBe(false);
+    expect(isWorkingDay("2026-01-02")).toBe(true);
+    expect(isWorkingDay("2026-01-03")).toBe(false);
+    expect(isWorkingDay("2026-02-16")).toBe(true);
+    expect(isWorkingDay("2026-02-16", { includeCollectiveLeave: true })).toBe(false);
+    expect(isWorkingDay("2026-01-02", { weekends: [5, 6] })).toBe(false);
+    expect(isWorkingDay("2026-01-04", { weekends: [5, 6] })).toBe(true);
+    expect(isWorkingDay("2026-01-03", { weekends: [] })).toBe(true);
+    expect(isWorkingDay("2026-01-01", { weekends: [] })).toBe(false);
+  });
+
+  it("matches a one-day getWorkingDays count", () => {
+    const dates = ["2026-01-01", "2026-01-02", "2026-01-03", "2026-02-16", "2026-02-17"];
+    const optionsList: (IsWorkingDayOptions | undefined)[] = [
+      undefined,
+      { includeCollectiveLeave: true },
+      { weekends: [5, 6] },
+      { weekends: [] },
+    ];
+    for (const date of dates) {
+      for (const options of optionsList) {
+        expect(isWorkingDay(date, options)).toBe(getWorkingDays(date, date, options) === 1);
+      }
+    }
+  });
+
+  it("throws the same errors as getWorkingDays for isWorkingDay", () => {
+    expect(() => isWorkingDay("2026-02-29")).toThrow(InvalidDateError);
+    expect(() => isWorkingDay("2025-01-01")).toThrow(UnsupportedYearError);
+    expect(() => isWorkingDay("2028-01-03")).toThrow(UnsupportedYearError);
+    expect(() => isWorkingDay("2026-01-02", { weekends: [7 as 0] })).toThrow(
+      InvalidOptionError,
+    );
+    expect(() =>
+      isWorkingDay("2026-01-02", { includeCollectiveLeave: "yes" as unknown as boolean }),
+    ).toThrow(InvalidOptionError);
   });
 
   it("can treat Friday and Saturday as the weekend", () => {

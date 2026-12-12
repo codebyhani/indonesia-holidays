@@ -9,6 +9,7 @@ import pytest
 
 from indonesia_holidays import (
     Holiday,
+    InvalidDateError,
     InvalidOptionError,
     UnsupportedYearError,
     get_holiday,
@@ -16,6 +17,7 @@ from indonesia_holidays import (
     get_next_holiday,
     get_working_days,
     is_holiday,
+    is_working_day,
     list_supported_years,
 )
 from indonesia_holidays.dates import civil_weekday, parse_civil_date
@@ -99,6 +101,54 @@ def test_walks_forward_through_supported_years_and_stops_when_the_data_ends() ->
     assert len(get_holidays(2027, ["collective_leave"])) == 8
     assert get_holidays(2026, []) == ()
     assert len(get_holidays(2026, ["national_holiday", "national_holiday"])) == 17
+
+
+def test_tells_a_working_day_from_a_holiday_collective_leave_and_a_weekend() -> None:
+    assert is_working_day("2026-01-01") is False
+    assert is_working_day(date(2026, 1, 2)) is True
+    assert is_working_day("2026-01-03") is False
+    assert is_working_day("2026-02-16") is True
+    assert is_working_day("2026-02-16", include_collective_leave=True) is False
+    assert is_working_day("2026-01-02", weekends=[5, 6]) is False
+    assert is_working_day("2026-01-04", weekends=[5, 6]) is True
+    assert is_working_day("2026-01-03", weekends=[]) is True
+    assert is_working_day("2026-01-01", weekends=[]) is False
+
+
+def test_matches_a_one_day_get_working_days_count() -> None:
+    dates = ["2026-01-01", "2026-01-02", "2026-01-03", "2026-02-16", "2026-02-17"]
+    option_sets: list[tuple[list[int] | None, bool]] = [
+        (None, False),
+        (None, True),
+        ([5, 6], False),
+        ([], False),
+    ]
+    for day in dates:
+        for weekends, include_leave in option_sets:
+            one_day = get_working_days(
+                day,
+                day,
+                weekends=weekends,
+                include_collective_leave=include_leave,
+            )
+            assert is_working_day(
+                day,
+                weekends=weekends,
+                include_collective_leave=include_leave,
+            ) == (one_day == 1)
+
+
+def test_throws_the_same_errors_as_get_working_days_for_is_working_day() -> None:
+    with pytest.raises(InvalidDateError):
+        is_working_day("2026-02-29")
+    with pytest.raises(UnsupportedYearError):
+        is_working_day("2025-01-01")
+    with pytest.raises(UnsupportedYearError):
+        is_working_day("2028-01-03")
+    with pytest.raises(InvalidOptionError):
+        is_working_day("2026-01-02", weekends=[7])
+    with pytest.raises(InvalidOptionError):
+        is_working_day("2026-01-02", include_collective_leave="yes")  # type: ignore[arg-type]
 
 
 def test_can_treat_friday_and_saturday_as_the_weekend() -> None:

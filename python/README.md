@@ -67,6 +67,7 @@ Records keep `YYYY-MM-DD` strings. JSON field `issuedOn` is `issued_on` on the P
 | `get_holiday(day)` | The record, or `None`. A national holiday wins if a date carries both types. Collective leave is returned when it is the only record. |
 | `get_next_holiday(from_day, *, inclusive=False, include_collective_leave=False)` | The next match after `from_day`. `inclusive=True` allows a holiday on `from_day`. Returns `None` when no later shipped record matches, including dates before 2026 and after the last 2027 holiday. |
 | `get_working_days(start, end, *, weekends=None, include_collective_leave=False)` | Inclusive count of working days. |
+| `is_working_day(day, *, weekends=None, include_collective_leave=False)` | `True` when that day is a working day, the same answer as `get_working_days(day, day) == 1`. Accepts `weekends` and `include_collective_leave`. |
 
 `get_working_days` skips Saturday and Sunday by default (`6` and `0`). Pass `weekends` as weekday numbers, `0` for Sunday and `6` for Saturday, to use another weekend. An empty sequence disables the weekend, so only holidays block a day. A day is also skipped when it is a national holiday. It is skipped for collective leave only when `include_collective_leave` is true.
 
@@ -81,7 +82,7 @@ Every raised error extends `HolidayError`.
 | `InvalidDateError` | The value is not a `datetime.date` or a real `YYYY-MM-DD` date. A `datetime.date` is accepted. A `datetime.datetime` is rejected, as are `2026-02-29`, `2026-04-31`, and `2026/01/01`. `2024-02-29` is a real date, but this package still has no 2024 dataset. |
 | `InvalidRangeError` | `start` is after `end`. |
 | `InvalidOptionError` | The year, a holiday type, a weekend day, or a boolean flag is unusable. |
-| `UnsupportedYearError` | `get_holidays`, `is_holiday`, `get_holiday`, or `get_working_days` touched a year that is not shipped. `error.year` and `error.supported_years` say which. Missing data is not reported as "not a holiday." |
+| `UnsupportedYearError` | `get_holidays`, `is_holiday`, `get_holiday`, `get_working_days`, or `is_working_day` touched a year that is not shipped. `error.year` and `error.supported_years` say which. Missing data is not reported as "not a holiday." |
 | `HolidayDataError` | A year file failed its structural checks. Published data is validated when the module loads. |
 
 `get_next_holiday` does not raise `UnsupportedYearError`. A date in 2025 can still see the 2026 New Year, and a date in 2028 returns `None`.

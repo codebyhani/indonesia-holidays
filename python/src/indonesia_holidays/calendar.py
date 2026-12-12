@@ -172,6 +172,27 @@ class HolidayCalendar:
             cursor = add_civil_days(cursor, 1)
         return count
 
+    def is_working_day(
+        self,
+        day: object,
+        *,
+        weekends: object = None,
+        include_collective_leave: object = False,
+    ) -> bool:
+        """Whether ``day`` is a working day, the same answer as a one-day count.
+
+        This matches ``get_working_days(day, day) == 1``: the weekday must be
+        outside ``weekends`` and no blocking holiday may fall on the day.
+        """
+        civil = parse_civil_date(day)
+        self._require_year(civil.year)
+        skipped = _resolve_weekends(weekends)
+        include_leave = _require_bool(include_collective_leave, "include_collective_leave")
+        if civil_weekday(civil) in skipped:
+            return False
+        rows = self._by_date.get(civil_date_to_string(civil), ())
+        return not any(_matches_inclusion(holiday, include_leave) for holiday in rows)
+
     def _require_year(self, year: int) -> tuple[Holiday, ...]:
         rows = self._by_year.get(year)
         if rows is None:

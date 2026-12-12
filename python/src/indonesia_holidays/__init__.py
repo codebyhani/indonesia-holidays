@@ -157,6 +157,31 @@ def get_working_days(
     )
 
 
+def is_working_day(
+    day: object,
+    *,
+    weekends: Sequence[int] | None = None,
+    include_collective_leave: bool = False,
+) -> bool:
+    """Whether ``day`` is a working day.
+
+    This is the same answer as ``get_working_days(day, day) == 1``: a date is
+    not a working day when its weekday is in ``weekends`` or it is a national
+    holiday, and cuti bersama blocks it only when ``include_collective_leave``
+    is true. The default weekend is Saturday and Sunday (``6`` and ``0``).
+
+    Raises:
+        InvalidDateError: ``day`` is not a real civil date.
+        InvalidOptionError: ``weekends`` or a flag is not usable.
+        UnsupportedYearError: this package has no dataset for that year.
+    """
+    return _CALENDAR.is_working_day(
+        day,
+        weekends=weekends,
+        include_collective_leave=include_collective_leave,
+    )
+
+
 __all__ = [
     "Amendment",
     "Holiday",
@@ -178,5 +203,6 @@ __all__ = [
     "get_next_holiday",
     "get_working_days",
     "is_holiday",
+    "is_working_day",
     "list_supported_years",
 ]
