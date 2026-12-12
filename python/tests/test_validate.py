@@ -40,6 +40,7 @@ def test_minimal_fixture_loads() -> None:
     assert holiday is not None
     assert holiday.source.issued_on == "2030-01-01"
     assert holiday.source.kind == "test_fixture"
+    assert holiday.name_en is None
 
 
 def test_rejects_unknown_and_missing_keys() -> None:

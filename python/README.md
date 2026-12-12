@@ -98,7 +98,7 @@ That flag is a calendar switch. It does not know an employment contract, a compa
 
 ## Data
 
-The holiday rows are `data/2026.json` and `data/2027.json` at the repository root. This package ships those files. A row has `date`, the official `name` printed in the annex, and `type` (`national_holiday` or `collective_leave`). Dates in the JSON and on returned records stay `YYYY-MM-DD` strings.
+The holiday rows are `data/2026.json` and `data/2027.json` at the repository root. This package ships those files. A row has `date`, the official `name` printed in the annex, an optional `nameEn` plain English name exposed as `name_en` on the record, and `type` (`national_holiday` or `collective_leave`). Dates in the JSON and on returned records stay `YYYY-MM-DD` strings.
 
 | Year | Instrument | Issued | National | Collective leave |
 | --- | --- | --- | --- | --- |

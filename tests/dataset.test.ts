@@ -47,6 +47,18 @@ describe("official datasets", () => {
     },
   );
 
+  it("gives every shipped record an English name", () => {
+    for (const year of [2026, 2027]) {
+      for (const holiday of getHolidays(year)) {
+        expect(typeof holiday.nameEn).toBe("string");
+        expect(holiday.nameEn?.length).toBeGreaterThan(0);
+        expect(holiday.nameEn).toBe(holiday.nameEn?.trim());
+      }
+    }
+    expect(getHoliday("2026-08-17")?.name).toBe("Proklamasi Kemerdekaan");
+    expect(getHoliday("2026-08-17")?.nameEn).toBe("Independence Proclamation");
+  });
+
   it("keeps cuti bersama out of the default holiday and working-day results", () => {
     expect(isHoliday("2026-02-16")).toBe(false);
     expect(isHoliday("2026-02-16", { includeCollectiveLeave: true })).toBe(true);

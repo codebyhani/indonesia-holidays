@@ -137,7 +137,9 @@ def _validate_holiday(
 ) -> Holiday:
     label = f"Holiday {index} in {source.id}"
     record = _expect_record(value, label)
-    _assert_exact_keys(record, _HOLIDAY_KEYS, label)
+    has_name_en = "nameEn" in record
+    holiday_keys = (*_HOLIDAY_KEYS, "nameEn") if has_name_en else _HOLIDAY_KEYS
+    _assert_exact_keys(record, holiday_keys, label)
 
     holiday_date = _expect_date_string(record["date"], f"{label} date")
     parsed = parse_civil_date(holiday_date)
@@ -145,11 +147,18 @@ def _validate_holiday(
         raise HolidayDataError(f"{holiday_date} is listed in the {year} dataset ({source.id}).")
 
     name = _expect_non_empty_string(record["name"], f"{label} name")
+    name_en = _expect_non_empty_string(record["nameEn"], f"{label} nameEn") if has_name_en else None
     holiday_type = _expect_holiday_type(record["type"], label)
     source_id = _expect_non_empty_string(record["sourceId"], f"{label} sourceId")
     if source_id != source.id:
         raise HolidayDataError(f"{label} sourceId {source_id} does not match source {source.id}.")
-    return Holiday(date=holiday_date, name=name, type=holiday_type, source=source)
+    return Holiday(
+        date=holiday_date,
+        name=name,
+        type=holiday_type,
+        source=source,
+        name_en=name_en,
+    )
 
 
 def _validate_number(value: object, index: int) -> SourceNumber:

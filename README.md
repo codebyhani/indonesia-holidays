@@ -92,7 +92,7 @@ That flag is a calendar switch. It does not know an employment contract, a compa
 
 ## Data
 
-Each year lives in `data/YYYY.json`. A row has `date`, the official `name` printed in the annex, and `type` (`national_holiday` or `collective_leave`). The file's `source` object is copied onto every record the API returns: decree title, the three numbers, issue date, place, signatories, URLs, `amendments`, and notes.
+Each year lives in `data/YYYY.json`. A row has `date`, the official `name` printed in the annex, an optional `nameEn` plain English name, and `type` (`national_holiday` or `collective_leave`). The file's `source` object is copied onto every record the API returns: decree title, the three numbers, issue date, place, signatories, URLs, `amendments`, and notes.
 
 | Year | Instrument | Issued | National | Collective leave |
 | --- | --- | --- | --- | --- |

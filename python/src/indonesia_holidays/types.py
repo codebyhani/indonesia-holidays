@@ -66,10 +66,12 @@ class Holiday:
 
     ``date`` stays a string. Callers may pass a ``datetime.date`` into the
     lookup functions, but the record itself matches the JSON and the
-    TypeScript package.
+    TypeScript package. ``name_en`` is an optional plain English name; every
+    shipped year provides one.
     """
 
     date: str
     name: str
     type: HolidayType
     source: OfficialSource
+    name_en: str | None = None

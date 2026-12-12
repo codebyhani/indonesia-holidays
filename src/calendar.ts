@@ -290,6 +290,7 @@ function freezeHoliday(holiday: Holiday): Holiday {
   return Object.freeze({
     date: holiday.date,
     name: holiday.name,
+    ...(holiday.nameEn === undefined ? {} : { nameEn: holiday.nameEn }),
     type: holiday.type,
     source: Object.freeze({
       ...source,
