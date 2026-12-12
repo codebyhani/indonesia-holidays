@@ -1,5 +1,10 @@
 # indonesia-holidays
 
+[![npm](https://img.shields.io/npm/v/indonesia-holidays)](https://www.npmjs.com/package/indonesia-holidays)
+[![PyPI](https://img.shields.io/pypi/v/indonesia-holidays)](https://pypi.org/project/indonesia-holidays/)
+[![CI](https://github.com/codebyhani/indonesia-holidays/actions/workflows/ci.yml/badge.svg)](https://github.com/codebyhani/indonesia-holidays/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Offline lookup of Indonesian national public holidays and collective leave, plus working-day counts.
 
 The dates come from the joint ministerial decree annexes for 2026 and 2027. The package does not call a website, ship a database, or invent the next year. A year without a transcribed decree is unsupported.
@@ -7,6 +12,8 @@ The dates come from the joint ministerial decree annexes for 2026 and 2027. The 
 Maintained by Hani.
 
 Also available for Python on [PyPI](https://pypi.org/project/indonesia-holidays/). Python docs: [`python/README.md`](https://github.com/codebyhani/indonesia-holidays/blob/main/python/README.md).
+
+> **Bahasa Indonesia:** Daftar hari libur nasional dan cuti bersama Indonesia sesuai SKB 3 Menteri, plus penghitung hari kerja. Berjalan offline untuk JavaScript, TypeScript, dan Python. Cuti bersama dipisahkan dari hari libur nasional dan hanya dihitung jika diminta.
 
 ## Install
 
@@ -114,6 +121,12 @@ The second clause of each decree says 1 Ramadan, Eid al-Fitr, and Eid al-Adha ar
 - A caller must not treat `UnsupportedYearError` as proof that a date is a normal working day.
 - If the Ministry of Religious Affairs revises an official crescent-sighting date after the joint decree, this file stays wrong until an official amendment is transcribed.
 - Working-day counts ignore custom company closures except for the `weekends` and `includeCollectiveLeave` switches.
+
+## Contributing
+
+Contributions are welcome. Issues labeled [good first issue](https://github.com/codebyhani/indonesia-holidays/labels/good%20first%20issue) are a good place to start. If a date looks wrong, [open an issue](https://github.com/codebyhani/indonesia-holidays/issues/new/choose) with the decree URL. [CONTRIBUTING.md](CONTRIBUTING.md) covers local setup and how to add a year.
+
+Changes by version are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

@@ -19,6 +19,7 @@
     "data",
     "README.md",
     "LICENSE",
+    "CHANGELOG.md",
     "CONTRIBUTING.md",
     "MAINTAINERS.md"
   ],
@@ -39,9 +40,15 @@
     "hari-libur",
     "libur-nasional",
     "cuti-bersama",
+    "hari-kerja",
+    "skb-3-menteri",
+    "public-holidays",
+    "business-days",
     "working-days",
     "calendar",
-    "typescript"
+    "offline",
+    "typescript",
+    "javascript"
   ],
   "author": "Code by Hani",
   "license": "MIT",

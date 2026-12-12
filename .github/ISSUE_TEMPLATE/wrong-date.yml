@@ -1,0 +1,30 @@
+name: Report a wrong or missing date
+description: A date in the data does not match the official decree, or an amendment was published.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The source for every date is the SKB 3 Menteri annex, or an official amendment. A news article that disagrees with the annex is a lead, not a source.
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: The civil date, as YYYY-MM-DD.
+      placeholder: "2027-03-10"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: What the package returns, and what the decree says.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+      description: Link to the decree, amendment, or JDIH record, and the annex row if you can.
+    validations:
+      required: true
