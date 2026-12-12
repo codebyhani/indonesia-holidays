@@ -4,7 +4,7 @@ This library stays offline and only ships holiday dates that can be read from a 
 
 ## Local setup
 
-Requires Node.js 20 or newer. CI runs the same checks on Node 20 and 22.
+Requires Node.js 20 or newer. CI runs the same checks on Node 20, 22, and 24.
 
 ```bash
 npm ci
@@ -18,7 +18,7 @@ npm run build
 
 There are no runtime dependencies. Vitest, TypeScript, tsup, and ESLint are devDependencies.
 
-Python 3.10 or newer is required for the package in `python/`. From the repository root:
+Python 3.10 or newer is required for the package in `python/`. CI tests Python 3.10, 3.13, and 3.14. From the repository root:
 
 ```bash
 python -m pip install -e "./python[dev]"

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "indonesia-holidays"
-version = "0.1.0"
+version = "0.1.1"
 description = "Offline Indonesian national public holidays and collective leave (cuti bersama), with working-day calculations."
 readme = "README.md"
 license = "MIT"
@@ -29,6 +29,7 @@ classifiers = [
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Typing :: Typed",
 ]
 

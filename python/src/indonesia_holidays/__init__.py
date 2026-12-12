@@ -34,7 +34,7 @@ from indonesia_holidays.types import (
 try:
     __version__ = version("indonesia-holidays")
 except PackageNotFoundError:
-    __version__ = "0.1.0"
+    __version__ = "0.1.1"
 
 _CALENDAR = create_calendar(load_datasets())
 
