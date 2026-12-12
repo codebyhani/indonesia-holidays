@@ -22,6 +22,16 @@ A task is not done until Notion matches what is on GitHub, npm, and PyPI.
 
 Follow `MAINTAINERS.md` for release tags (`npm-v…`, `python-v…`, shared `v…`). npm and PyPI versions are independent.
 
+Prefer one release per package (`npm-v…` and `python-v…`) over a shared tag when the versions differ.
+
+Write release notes in the style of the earlier releases (`v0.1.0`, `v0.1.1`, `python-v0.1.0`):
+
+- Heading `## Indonesia Holidays vX.Y.Z` (or `## Indonesia Holidays (Python) vX.Y.Z`).
+- One plain sentence on what the release is.
+- A short `**Changes**` or `**Features**` list (Python notes use `### Changes` / `### Installation`).
+- The install command (`npm install indonesia-holidays` or `pip install indonesia-holidays`).
+- End with `Maintained by Hani.`
+
 ## Commit messages
 
 Use Conventional Commits, all lowercase, always with a scope: `type(scope): summary`.
