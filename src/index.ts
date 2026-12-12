@@ -5,6 +5,7 @@ import type {
   GetWorkingDaysOptions,
   Holiday,
   IsHolidayOptions,
+  IsWorkingDayOptions,
 } from "./types.js";
 import year2026 from "../data/2026.json" with { type: "json" };
 import year2027 from "../data/2027.json" with { type: "json" };
@@ -28,6 +29,7 @@ export type {
   Holiday,
   HolidayType,
   IsHolidayOptions,
+  IsWorkingDayOptions,
   OfficialSource,
   SourceKind,
   SourceNumber,
@@ -123,4 +125,20 @@ export function getWorkingDays(
   options?: GetWorkingDaysOptions,
 ): number {
   return calendar.getWorkingDays(startDate, endDate, options);
+}
+
+/**
+ * Whether `date` is a working day.
+ *
+ * This is the same answer as `getWorkingDays(date, date) === 1`: a date is
+ * not a working day when its weekday is in `weekends` or it is a national
+ * holiday, and cuti bersama blocks it only when `includeCollectiveLeave`
+ * is `true`. The default weekend is Saturday and Sunday.
+ *
+ * @throws {InvalidDateError} `date` is not a real `YYYY-MM-DD` civil date.
+ * @throws {InvalidOptionError} `weekends` or a boolean flag is not usable.
+ * @throws {UnsupportedYearError} this package has no dataset for that year.
+ */
+export function isWorkingDay(date: string, options?: IsWorkingDayOptions): boolean {
+  return calendar.isWorkingDay(date, options);
 }

@@ -10,6 +10,7 @@ import pytest
 from indonesia_holidays.calendar import create_calendar
 from indonesia_holidays.errors import (
     HolidayDataError,
+    InvalidDateError,
     InvalidOptionError,
     InvalidRangeError,
     UnsupportedYearError,
@@ -135,6 +136,56 @@ def test_honors_a_custom_weekend() -> None:
     )
     assert _LEAP.get_working_days("2024-03-02", "2024-03-02", weekends=[]) == 1
     assert _LEAP.get_working_days("2024-03-03", "2024-03-03", weekends=[]) == 1
+
+
+def test_tells_a_working_day_from_a_holiday_collective_leave_and_a_weekend() -> None:
+    assert _LEAP.is_working_day("2024-02-28") is True
+    assert _LEAP.is_working_day("2024-02-29") is False
+    assert _LEAP.is_working_day("2024-03-01") is True
+    assert _LEAP.is_working_day("2024-03-01", include_collective_leave=True) is False
+    assert _LEAP.is_working_day("2024-03-02") is False
+    assert _LEAP.is_working_day("2024-03-03", weekends=[5, 6]) is True
+    assert _LEAP.is_working_day("2024-03-01", weekends=[5, 6]) is False
+    assert _LEAP.is_working_day("2024-03-02", weekends=[]) is True
+    assert _LEAP.is_working_day("2024-02-29", weekends=[]) is False
+
+
+def test_matches_a_one_day_get_working_days_count() -> None:
+    dates = ["2024-02-28", "2024-02-29", "2024-03-01", "2024-03-02", "2024-03-03"]
+    option_sets: list[tuple[list[int] | None, bool]] = [
+        (None, False),
+        (None, True),
+        ([5, 6], False),
+        ([], False),
+        ([5, 6], True),
+        ([0, 1, 2, 3, 4, 5, 6], False),
+    ]
+    for day in dates:
+        for weekends, include_leave in option_sets:
+            one_day = _LEAP.get_working_days(
+                day,
+                day,
+                weekends=weekends,
+                include_collective_leave=include_leave,
+            )
+            assert _LEAP.is_working_day(
+                day,
+                weekends=weekends,
+                include_collective_leave=include_leave,
+            ) == (one_day == 1)
+
+
+def test_throws_the_same_errors_as_get_working_days_for_is_working_day() -> None:
+    with pytest.raises(InvalidDateError):
+        _LEAP.is_working_day("2024-02-30")
+    with pytest.raises(UnsupportedYearError):
+        _LEAP.is_working_day("2025-01-01")
+    with pytest.raises(InvalidOptionError):
+        _LEAP.is_working_day("2024-02-28", weekends=[7])
+    with pytest.raises(InvalidOptionError):
+        _LEAP.is_working_day("2024-02-28", weekends=b"\x06")
+    with pytest.raises(InvalidOptionError):
+        _LEAP.is_working_day("2024-02-28", include_collective_leave="yes")
 
 
 def test_rejects_invalid_options_and_duplicate_years() -> None:

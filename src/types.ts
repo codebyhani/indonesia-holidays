@@ -99,3 +99,17 @@ export interface GetWorkingDaysOptions {
    */
   readonly includeCollectiveLeave?: boolean;
 }
+
+export interface IsWorkingDayOptions {
+  /**
+   * Weekdays that are never working days.
+   * The default is Saturday and Sunday (`6` and `0`).
+   */
+  readonly weekends?: readonly Weekday[];
+  /**
+   * When `true`, cuti bersama is not a working day.
+   * The default is `false`, because private-sector collective leave is set
+   * by each employer and reduces annual leave when it is taken.
+   */
+  readonly includeCollectiveLeave?: boolean;
+}

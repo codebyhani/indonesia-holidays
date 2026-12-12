@@ -19,6 +19,7 @@ import type {
   Holiday,
   HolidayType,
   IsHolidayOptions,
+  IsWorkingDayOptions,
   Weekday,
 } from "./types.js";
 import { validateYearFile } from "./validate.js";
@@ -51,6 +52,7 @@ export interface HolidayCalendar {
     endDate: string,
     options?: GetWorkingDaysOptions,
   ): number;
+  isWorkingDay(date: string, options?: IsWorkingDayOptions): boolean;
 }
 
 export function createCalendar(datasets: readonly unknown[]): HolidayCalendar {
@@ -189,6 +191,24 @@ export function createCalendar(datasets: readonly unknown[]): HolidayCalendar {
         }
       }
       return count;
+    },
+
+    isWorkingDay(date, options) {
+      assertOptions(options, "isWorkingDay");
+      const civil = parseCivilDate(date);
+      requireYear(civil.year);
+      const weekends = resolveWeekends(options?.weekends);
+      const includeCollectiveLeave = readFlag(
+        options?.includeCollectiveLeave,
+        "includeCollectiveLeave",
+      );
+      if (weekends.has(civilWeekday(civil))) {
+        return false;
+      }
+      const rows = byDate.get(civilDateToString(civil)) ?? [];
+      return !rows.some((holiday) =>
+        matchesInclusion(holiday, includeCollectiveLeave),
+      );
     },
   };
 }
