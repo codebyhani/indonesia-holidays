@@ -4,7 +4,7 @@ Code by Hani maintains this package. The public API is stable for 0.1.x: adding 
 
 ## Versioning
 
-npm and PyPI versions are independent. Bump only the package that changed. A shared dataset change usually means bumping each package to its own next version, then one shared release.
+npm and PyPI versions are independent. Bump only the package that changed. A shared dataset change usually means bumping each package to its own next version. If the two new versions differ, publish separate `npm-v…` and `python-v…` releases. Use one shared `vX.Y.Z` release only when both packages go out on the same version.
 
 ### Release tags
 
@@ -61,7 +61,7 @@ When the decree is out:
 
 1. Follow "Add a year" in `CONTRIBUTING.md` to add `data/YYYY.json`, the import, and the expected tests in both languages.
 2. Update the README: the data table, the source paragraph, the `listSupportedYears()` example, and the coverage lines under "Limitations". Update `python/README.md` the same way.
-3. Bump both packages a minor version (a new year is a minor change) and publish one shared release, as in "Before a shared release". Reference the issue in the PR so it closes on merge.
+3. Bump both packages a minor version (a new year is a minor change). If both land on the same version (for example `0.2.0`), publish one shared `vX.Y.Z` release, as in "Before a shared release". If they differ, publish separate `npm-v…` and `python-v…` releases, as in "Before an npm-only release" and "Before a PyPI-only release". Reference the issue in the PR so it closes on merge.
 4. Update the Notion project page: covered years, versions, and a dated internal note.
 
 ## When a decree changes
