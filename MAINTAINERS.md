@@ -44,6 +44,26 @@ Do not commit long-lived PyPI tokens. Trusted publishing is configured for proje
 2. Run the checks for each bumped package.
 3. Create one published GitHub release with a shared tag (`v0.2.0` or `release-2026-11-09`). Both publish workflows run; each registry uses its own version file and skips versions that already exist.
 
+## Yearly data update
+
+Each year's holidays come from a new SKB 3 Menteri. The 2026 decree was signed on 19 September 2025 and the 2027 decree on 15 September 2026, so expect the next one around September.
+
+The `Holiday data check` workflow (`.github/workflows/holiday-data-check.yml`) keeps this from being missed:
+
+| When (UTC) | Checks | Opens |
+| --- | --- | --- |
+| 1st and 15th, September to December | `data/<next year>.json` is missing | `data(year): add <next year> holidays`, with a checklist |
+| 2 January | `data/<this year>.json` exists | `data(year): check <this year> for amendments` |
+
+It only opens an issue when no open issue has the same title, and it never edits data. Leave an issue open while the decree is not out yet. You can run it by hand from the Actions tab (`Run workflow`), choosing the check and, optionally, a year.
+
+When the decree is out:
+
+1. Follow "Add a year" in `CONTRIBUTING.md` to add `data/YYYY.json`, the import, and the expected tests in both languages.
+2. Update the README: the data table, the source paragraph, the `listSupportedYears()` example, and the coverage lines under "Limitations". Update `python/README.md` the same way.
+3. Bump both packages a minor version (a new year is a minor change) and publish one shared release, as in "Before a shared release". Reference the issue in the PR so it closes on merge.
+4. Update the Notion project page: covered years, versions, and a dated internal note.
+
 ## When a decree changes
 
 Record the new instrument in `amendments` with its URL, issue date, and a short summary of the date changes. Update the holiday rows and `tests/expected.ts` in the same change. Keep the original decree numbers on the source so a reader can see what was amended.

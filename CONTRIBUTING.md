@@ -37,6 +37,8 @@ CI runs `pytest` again with `TZ=Pacific/Pago_Pago` and `TZ=Pacific/Kiritimati`.
 
 ## Add a year
 
+A scheduled workflow opens a `data(year): add YYYY holidays` issue each autumn until the next year's file exists. See "Yearly data update" in `MAINTAINERS.md` for the schedule and the release steps after the data is in.
+
 1. Find the SKB 3 Menteri (Keputusan Bersama Menteri Agama, Menteri Ketenagakerjaan, dan Menteri PANRB) for that year, including any later amendment.
 2. Read the annex from an official PDF or JDIH record. Keep the Indonesian names. Split a multi-day row such as `21–22 Maret` into one record per civil date.
 3. Add `data/YYYY.json` at the repository root. Do not copy it under `python/`. Use `kind: "skb_3_menteri"`. Put the decree title, the three numbers, the issue date, the place, the signatories, the URLs you actually read, and `amendments`.
