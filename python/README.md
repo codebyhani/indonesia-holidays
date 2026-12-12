@@ -53,6 +53,22 @@ get_working_days("2026-01-01", "2026-01-31")
 # 20 — both ends count; weekends are Saturday and Sunday; collective leave still counts as a working day
 ```
 
+## Run the examples
+
+Download [month.js](https://github.com/codebyhani/indonesia-holidays/blob/main/examples/month.js) or [month.py](https://github.com/codebyhani/indonesia-holidays/blob/main/examples/month.py) into an empty directory. Run the matching commands there, without building this repository:
+
+```bash
+# Node.js (ES modules)
+npm install indonesia-holidays
+node --input-type=module < month.js
+
+# Python
+python -m pip install indonesia-holidays
+python month.py
+```
+
+Both examples use today's date in Jakarta. They show the next national holiday **after** today and count working days from today through the end of the month, including today if it is a working day. Collective leave is not treated as a holiday.
+
 ## API
 
 Pass a `datetime.date` or a `YYYY-MM-DD` string. `datetime.datetime` is rejected, including timezone-aware values, because a time would make the civil day depend on a zone. Weekday and day arithmetic use the Gregorian calendar date only.
