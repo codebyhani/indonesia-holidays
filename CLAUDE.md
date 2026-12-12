@@ -22,6 +22,8 @@ A task is not done until Notion matches what is on GitHub, npm, and PyPI.
 
 Follow `MAINTAINERS.md` for release tags (`npm-v…`, `python-v…`, shared `v…`). npm and PyPI versions are independent.
 
+When npm and PyPI ship different versions, publish separate releases (`npm-vX.Y.Z` and `python-vX.Y.Z`). Use a shared `vX.Y.Z` release only for a big change where both packages go out on the same version.
+
 Write release notes in the style of the earlier releases (`v0.1.0`, `v0.1.1`, `python-v0.1.0`):
 
 - Heading `## Indonesia Holidays vX.Y.Z` (or `## Indonesia Holidays (Python) vX.Y.Z`).
