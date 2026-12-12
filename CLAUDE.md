@@ -21,3 +21,13 @@ A task is not done until Notion matches what is on GitHub, npm, and PyPI.
 ## Releases
 
 Follow `MAINTAINERS.md` for release tags (`npm-v…`, `python-v…`, shared `v…`). npm and PyPI versions are independent.
+
+## Commit messages
+
+Use Conventional Commits, all lowercase, always with a scope: `type(scope): summary`.
+
+- `ci(workflow): add node 24 to test matrix`
+- `docs(readme): add working-day example`
+- `chore(release): bump npm 0.1.2 and pypi 0.1.1`
+
+PR titles follow the same format, because squash merges use the PR title as the commit message.
